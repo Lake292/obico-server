@@ -1,0 +1,21 @@
+x-dns: &dns
+  dns:
+    - ${DNS_SERVER_1:-1.1.1.1}
+    - ${DNS_SERVER_2:-8.8.8.8}
+
+services:
+  ml_api:
+    <<: *dns
+    ports:
+      - "3333:3333"
+    environment:
+      ML_API_TOKEN: ${ML_API_TOKEN}
+
+  web:
+    <<: *dns
+
+  tasks:
+    <<: *dns
+
+  redis:
+    <<: *dns
