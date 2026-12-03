@@ -3,23 +3,27 @@ x-dns: &dns
     - ${DNS_SERVER_1:-1.1.1.1}
     - ${DNS_SERVER_2:-8.8.8.8}
 
+x-no-watch: &no-watch
+  labels:
+    dockhand.watch: "false"
+
 services:
   ml_api:
-    <<: *dns
+    <<: [*dns, *no-watch]
     ports:
       - "3333:3333"
     environment:
       ML_API_TOKEN: ${ML_API_TOKEN}
 
   web:
-    <<: *dns
+    <<: [*dns, *no-watch]
     volumes: !override
       - ${OBICO_PATH}/frontend:/frontend:ro
       - ${OBICO_DATA_PATH}/db.sqlite3:/app/db.sqlite3
       - ${OBICO_DATA_PATH}/.media_urls_signed_with:/app/.media_urls_signed_with
 
   tasks:
-    <<: *dns
+    <<: [*dns, *no-watch]
     volumes: !override
       - ${OBICO_PATH}/frontend:/frontend:ro
       - ${OBICO_DATA_PATH}/db.sqlite3:/app/db.sqlite3
