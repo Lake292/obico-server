@@ -13,15 +13,17 @@ services:
 
   web:
     <<: *dns
-    volumes:
-      - ${OBICO_PATH}/backend:/app
-      - ${OBICO_PATH}/frontend:/frontend
+    volumes: !override
+      - ${OBICO_PATH}/frontend:/frontend:ro
+      - ${OBICO_DATA_PATH}/db.sqlite3:/app/db.sqlite3
+      - ${OBICO_DATA_PATH}/.media_urls_signed_with:/app/.media_urls_signed_with
 
   tasks:
     <<: *dns
-    volumes:
-      - ${OBICO_PATH}/backend:/app
-      - ${OBICO_PATH}/frontend:/frontend
+    volumes: !override
+      - ${OBICO_PATH}/frontend:/frontend:ro
+      - ${OBICO_DATA_PATH}/db.sqlite3:/app/db.sqlite3
+      - ${OBICO_DATA_PATH}/.media_urls_signed_with:/app/.media_urls_signed_with
 
   redis:
     <<: *dns
